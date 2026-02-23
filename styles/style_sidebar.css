@@ -1,0 +1,64 @@
+.page-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin: 20px;
+}
+/* Main content takes most of the space */
+.content {
+  flex: 3;
+}
+
+/* Sidebar takes less space and sticks to the right */
+.sidebar {
+  flex: 1;
+  /*background-color: #f7f7f7;*/
+  
+  border-radius: 10px;
+
+}
+
+  .liga{
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Optional: make it visually separate */
+  .sidebar h3 {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+
+  .sidebar table {
+    width: 100%;
+    border-collapse: collapse;
+    color: black;
+}
+
+.sidebar table th{
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    color: black;
+    background-color:#52BE80;
+}
+
+.sidebar table td {
+  border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    color: white;
+}
+  
+  .sidebar table tr:nth-child(odd) {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+   .sidebar table tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.2);
+}

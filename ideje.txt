@@ -1,0 +1,6 @@
+- zmanjsaj velikost lestvice v sidebar.php
+- na home page dodaj forum za novice
+- polepšaj menu bar (menu.php)
+- shema za baze, pa se naj baze naredijo "from the ground up" !!!
+- POPRAVI STRELCE !!!
+- Lestvica dopolni z vsem, tekme,zmage,porazi,neodločeno, dobljeni goli, prejeti goli, gol razlika !!!

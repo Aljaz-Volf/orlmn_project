@@ -1,0 +1,104 @@
+1. styl.css-neven zakaj je blo notre sprememb ni po odstranitvi
+.widget {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.widget h3 {
+    margin-top: 0;
+    color: #4caf50;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background-color: #4caf50;
+    color: white;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    background-image: url('https://example.com/football-field-bg.jpg'); /* Replace with actual image URL */
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+main {
+    display: flex;
+    flex-direction: row;
+    margin: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.content {
+    flex: 3;
+    padding: 20px;
+}
+
+.sidebar {
+    flex: 1;
+    margin-left: 20px;
+}
+
+2.add_tekma
+                    <label for="gol_domaci">Goli domači:</label>
+                    <input type="number" name="gol_domaci">
+
+                    <label for="gol_gosti">Goli gosti:</label>
+                    <input type="number" name="gol_gosti">
+
+3. admin - add gol
+  <div class="container">
+            <form action="../php/dodaj_gol.php" method="post">
+            <h1>Add Goal</h1>
+                <label for="player">Player:</label>
+                <select id="player" name="player_id"></select>
+
+                <option value="<?= $p['player_id'] ?>"><?= $p['name'] ?></option>
+                </select><br><br>
+                Minute: <input name="minute"><br><br>
+                <button>Add Goal</button>
+                </form>
+        </div>
+
+old najdi_igralec
+<?php
+$conn = new mysqli("localhost", "root", "", "test");
+if ($conn->connect_error) die();
+
+$teamId = intval($_GET['team_id']);
+
+$res = $conn->query("
+    SELECT player_id, name 
+    FROM players 
+    WHERE team_id = $teamId
+");
+
+$players = [];
+while ($row = $res->fetch_assoc()) {
+    $players[] = $row;
+}
+
+header('Content-Type: application/json');
+echo json_encode($players);
+?>
